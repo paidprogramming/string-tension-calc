@@ -1,4 +1,4 @@
-import {RefObject, useEffect, useMemo, useRef, useState} from 'react';
+import {RefObject, useEffect, useMemo, useRef} from 'react';
 import {Chart, ChartData} from 'chart.js/auto';
 import * as c from '~/model/consts';
 import {countValidStrings} from '~/model/funcs';
@@ -36,36 +36,24 @@ function useChart(
 	chartData: ChartData<'line', number[], string>,
 	canvas: RefObject<HTMLCanvasElement | null>,
 ) {
-	const [chart, setChart] = useState<Chart<'line', number[], string> | null>(null);
+	const chart = useRef<Chart<'line', number[], string> | null>(null);
 
 	useEffect(() => {
-		if (canvas.current === null) {
-			if (chart !== null) {
-				chart.destroy();
-				setChart(null);
-			}
+		if (guitars.length === 0) {
+			chart.current?.destroy();
+			chart.current = null;
 		} else {
-			if (chart === null) {
-				if (guitars.length > 0) {
-					setChart(new Chart(canvas.current, {
-						type: 'line',
-						data: {labels: [], datasets: []},
-						options: {
-							scales: {
-								y: {min: 0},
-							},
-						},
-					}));
-				}
-			} else {
-				if (guitars.length === 0) {
-					chart.destroy();
-					setChart(null);
-				} else {
-					chart.data = chartData; // eslint-disable-line react-hooks/immutability
-					chart.update('none');
-				}
-			}
+			chart.current ??= new Chart(canvas.current!, {
+				type: 'line',
+				data: {labels: [], datasets: []},
+				options: {
+					scales: {
+						y: {min: 0},
+					},
+				},
+			});
+			chart.current.data = chartData;
+			chart.current.update('none');
 		}
-	}, [canvas, guitars, chart, chartData]);
+	}, [canvas, guitars, chartData]);
 }

@@ -1,11 +1,11 @@
 import {create} from 'zustand';
-import {combine} from 'zustand/middleware';
+import {combine, createJSONStorage, persist} from 'zustand/middleware';
 import {immer} from 'zustand/middleware/immer';
 import * as c from '~/model/consts';
 import {calcTension, countValidStrings, genStrings, nextId} from './funcs';
 import {IGuitar, IScale, IString, TGauge, TNote, TPackName, TTuningName, TUnit} from './types';
 
-const useStore = create(immer(
+const useStore = create(persist(immer(
 	combine({
 		unit: 'kg/cm' as TUnit,
 		guitars: [] as IGuitar[],
@@ -96,6 +96,12 @@ const useStore = create(immer(
 			});
 		},
 	})),
-));
+), {
+	name: 'string-tension-calc',
+	storage: createJSONStorage(() => localStorage, {
+		// JSON has no NaN, so the tension of an empty string is saved as null.
+		reviver: (key, value) => key === 'tension' ? value ?? NaN : value,
+	}),
+}));
 
 export default useStore;
