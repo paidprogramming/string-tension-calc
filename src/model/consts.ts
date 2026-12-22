@@ -70,6 +70,11 @@ export const GAUGES = [
 	'.084 W',
 ] as const;
 
+// Same colors as the Guitar-color* classes.
+export const GUITAR_COLORS = [
+	'#36a2eb', '#ff6384', '#ff9f40', '#ffcd56', '#4bc0c0', '#9966ff', '#c9cbcf',
+];
+
 export const NUM_STRINGS = [6, 7, 8] as const;
 
 export const PACKS = [

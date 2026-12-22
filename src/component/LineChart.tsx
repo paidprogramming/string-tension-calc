@@ -26,6 +26,8 @@ function useChartData(guitars: IGuitar[]) {
 		const labels = c.STRING_NAMES.slice(0, maxNumStrs).reverse();
 		const datasets = guitars.map((gtr, gtrIdx) => ({
 			label: gtr.name || 'Guitar #' + (gtrIdx + 1),
+			borderColor: c.GUITAR_COLORS[gtrIdx % 7],
+			backgroundColor: c.GUITAR_COLORS[gtrIdx % 7] + '80',
 			data: gtr.strings.map(str => str.tension).slice(0, maxNumStrs).reverse(),
 			tension: .1,
 			pointRadius: 8,
