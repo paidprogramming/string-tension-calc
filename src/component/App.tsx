@@ -2,6 +2,7 @@ import ghlogo from '/gh-logo.svg';
 import useStore from '~/model/useStore';
 import GuitarList from './GuitarList';
 import LineChart from './LineChart';
+import Theme from './Theme';
 import Unit from './Unit';
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
 					New guitar
 				</button>
 			</div>
+			<Theme />
 			<a href='https://github.com/rodrigocfd/string-tension-calc' className='App-repo'>
 				<img src={ghlogo} />
 			</a>

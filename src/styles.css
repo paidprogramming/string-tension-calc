@@ -33,6 +33,14 @@
 		& > img {
 			width: 22px;
 			padding-left: 10px;
+			[data-theme='dark'] & {
+				filter: invert(1);
+			}
+			@media (prefers-color-scheme: dark) {
+				[data-theme='auto'] & {
+					filter: invert(1);
+				}
+			}
 		}
 	}
 }
@@ -47,7 +55,7 @@
 /******************************************************************** Guitar **/
 .Guitar-box {
 	padding: 2px 1px;
-	border: 1px solid #ddd;
+	border: 1px solid #80808044;
 	&.Guitar-color0 { border-top: 4px solid #36a2eb; }
 	&.Guitar-color1 { border-top: 4px solid #ff6384; }
 	&.Guitar-color2 { border-top: 4px solid #ff9f40; }
@@ -108,7 +116,7 @@
 			border: 1px solid red;
 		}
 		&.StringRow-noModif {
-			border: 1px solid white;
+			border: 1px solid transparent;
 		}
 	}
 	.StringRow-tension {
@@ -121,4 +129,16 @@
 .Summation-tension {
 	width: 3.5em;
 	text-align: right;
+}
+
+/********************************************************************* Theme **/
+:root {
+	&[data-theme='light'] { color-scheme: light; }
+	&[data-theme='dark'] { color-scheme: dark; }
+}
+.Theme-button {
+	width: 28px;
+	height: 22px;
+	margin-left: 12px;
+	padding: 0;
 }

@@ -3,12 +3,13 @@ import {combine, createJSONStorage, persist} from 'zustand/middleware';
 import {immer} from 'zustand/middleware/immer';
 import * as c from '~/model/consts';
 import {calcTension, countValidStrings, genStrings, nextId} from './funcs';
-import {IGuitar, IScale, IString, TGauge, TNote, TPackName, TTuningName, TUnit} from './types';
+import {IGuitar, IScale, IString, TGauge, TNote, TPackName, TTheme, TTuningName, TUnit} from './types';
 
 const useStore = create(persist(immer(
 	combine({
 		unit: 'kg/cm' as TUnit,
 		guitars: [] as IGuitar[],
+		theme: 'auto' as TTheme,
 	},
 	set => ({
 		setUnit(u: TUnit): void {
@@ -21,6 +22,11 @@ const useStore = create(persist(immer(
 							str.gauge, str.note, guitar.scale, state.unit);
 					});
 				});
+			});
+		},
+		setTheme(t: TTheme): void {
+			set(state => {
+				state.theme = t;
 			});
 		},
 

@@ -8,6 +8,7 @@ export type TPackName = typeof c.PACKS[number]['name'];
 export type TScaleLength = typeof c.SCALE_LENGTHS[number];
 export type TScaleMode = typeof c.SCALE_MODES[number];
 export type TStringIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type TTheme = typeof c.THEMES[number]['name'];
 export type TTuningName = typeof c.TUNINGS[number]['name'];
 export type TUnit = typeof c.UNITS[number]['name'];
 

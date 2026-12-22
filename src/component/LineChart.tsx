@@ -5,6 +5,10 @@ import {countValidStrings} from '~/model/funcs';
 import {IGuitar} from '~/model/types';
 import useStore from '~/model/useStore';
 
+// Neutral grays, visible on both light and dark themes.
+Chart.defaults.color = '#777';
+Chart.defaults.scale.grid.color = '#80808033';
+
 export default function LineChart() {
 	const guitars = useStore(s => s.guitars);
 	const chartData = useChartData(guitars);
