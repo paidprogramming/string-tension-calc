@@ -14,7 +14,7 @@ export default function GuitarList() {
 
 	return <AnimatePresence>
 		{guitars.map((g, idx) =>
-			<motion.div key={g._id} layout {...animation} className='GuitarList-block'>
+			<motion.div key={g._id} layout='position' {...animation} className='GuitarList-block'>
 				<Guitar guitarIndex={idx} guitar={g} />
 			</motion.div>,
 		)}

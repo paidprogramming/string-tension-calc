@@ -20,6 +20,7 @@ export interface IDefaultPack {
 export interface IGuitar {
 	_id: number;
 	name?: string;
+	hidden?: boolean;
 	scale: IScale;
 	packName: TPackName;
 	tuningName: TTuningName;

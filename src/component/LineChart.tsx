@@ -13,7 +13,7 @@ export default function LineChart() {
 	const guitars = useStore(s => s.guitars);
 	const chartData = useChartData(guitars);
 	const canvas = useRef<HTMLCanvasElement | null>(null);
-	useChart(guitars, chartData, canvas);
+	useChart(chartData, canvas);
 
 	return <div className='LineChart-chart'>
 		<canvas ref={canvas} />
@@ -22,7 +22,7 @@ export default function LineChart() {
 
 function useChartData(guitars: IGuitar[]) {
 	return useMemo(() => {
-		const maxNumStrs = Math.max(...guitars.map(gtr => countValidStrings(gtr)));
+		const maxNumStrs = Math.max(...guitars.filter(gtr => !gtr.hidden).map(gtr => countValidStrings(gtr)));
 		const labels = c.STRING_NAMES.slice(0, maxNumStrs).reverse();
 		const datasets = guitars.map((gtr, gtrIdx) => ({
 			label: gtr.name || 'Guitar #' + (gtrIdx + 1),
@@ -32,20 +32,19 @@ function useChartData(guitars: IGuitar[]) {
 			tension: .1,
 			pointRadius: 8,
 			pointHoverRadius: 6,
-		}));
+		})).filter((_, gtrIdx) => !guitars[gtrIdx].hidden);
 		return {labels, datasets};
 	}, [guitars]);
 }
 
 function useChart(
-	guitars: IGuitar[],
 	chartData: ChartData<'line', number[], string>,
 	canvas: RefObject<HTMLCanvasElement | null>,
 ) {
 	const chart = useRef<Chart<'line', number[], string> | null>(null);
 
 	useEffect(() => {
-		if (guitars.length === 0) {
+		if (chartData.datasets.length === 0) {
 			chart.current?.destroy();
 			chart.current = null;
 		} else {
@@ -61,5 +60,5 @@ function useChart(
 			chart.current.data = chartData;
 			chart.current.update('none');
 		}
-	}, [canvas, guitars, chartData]);
+	}, [canvas, chartData]);
 }

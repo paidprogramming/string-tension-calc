@@ -14,6 +14,7 @@ interface Props {
 export default function Guitar(props: Props) {
 	const moveLeft = useStore(s => s.moveLeft);
 	const remove = useStore(s => s.remove);
+	const toggleHidden = useStore(s => s.toggleHidden);
 	const changeName = useStore(s => s.changeName);
 	const changeScale = useStore(s => s.changeScale);
 	const changePack = useStore(s => s.changePack);
@@ -30,26 +31,33 @@ export default function Guitar(props: Props) {
 				{props.guitarIndex > 0 &&
 					<button type='button' onClick={() => moveLeft(props.guitar)} title='Move left'>⇐</button>
 				}
+				<button type='button'
+					onClick={() => toggleHidden(props.guitar)}
+					title={props.guitar.hidden ? 'Show' : 'Hide'}>
+					{props.guitar.hidden ? '+' : '−'}
+				</button>
 				<button type='button' onClick={() => remove(props.guitar)}>✕</button>
 			</div>
 		</div>
-		<div>
-			<Scale scale={props.guitar.scale} onChange={s => changeScale(props.guitar, s)} />
-		</div>
-		<div>
-			<PackName packName={props.guitar.packName} onChange={pn => changePack(props.guitar, pn)} />
-		</div>
-		<div className='Guitar-tuningSum'>
-			<Tuning tuningName={props.guitar.tuningName} onChange={tn => changeTuning(props.guitar, tn)} />
-			<Summation guitar={props.guitar} />
-		</div>
-		<div className='Guitar-stringRow'>
-			{props.guitar.strings.map((str, strIdx) =>
-				<StringRow key={str._id}
-					strIndex={strIdx}
-					str={str}
-					guitar={props.guitar} />,
-			)}
-		</div>
+		{!props.guitar.hidden && <>
+			<div>
+				<Scale scale={props.guitar.scale} onChange={s => changeScale(props.guitar, s)} />
+			</div>
+			<div>
+				<PackName packName={props.guitar.packName} onChange={pn => changePack(props.guitar, pn)} />
+			</div>
+			<div className='Guitar-tuningSum'>
+				<Tuning tuningName={props.guitar.tuningName} onChange={tn => changeTuning(props.guitar, tn)} />
+				<Summation guitar={props.guitar} />
+			</div>
+			<div className='Guitar-stringRow'>
+				{props.guitar.strings.map((str, strIdx) =>
+					<StringRow key={str._id}
+						strIndex={strIdx}
+						str={str}
+						guitar={props.guitar} />,
+				)}
+			</div>
+		</>}
 	</div>;
 }

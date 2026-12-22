@@ -54,6 +54,12 @@ const useStore = create(persist(immer(
 				state.guitars = state.guitars.filter(g => g._id !== guitar._id);
 			});
 		},
+		toggleHidden(guitar: IGuitar): void {
+			set(state => {
+				const ourGtr = state.guitars.find(g => g._id === guitar._id)!;
+				ourGtr.hidden = !ourGtr.hidden;
+			});
+		},
 		changeName(guitar: IGuitar, name: string): void {
 			set(state => {
 				const ourGtr = state.guitars.find(g => g._id === guitar._id)!;
