@@ -14,13 +14,18 @@ interface Props {
 export default function Guitar(props: Props) {
 	const moveLeft = useStore(s => s.moveLeft);
 	const remove = useStore(s => s.remove);
+	const changeName = useStore(s => s.changeName);
 	const changeScale = useStore(s => s.changeScale);
 	const changePack = useStore(s => s.changePack);
 	const changeTuning = useStore(s => s.changeTuning);
 
 	return <div className={'Guitar-box Guitar-color' + (props.guitarIndex % 7)}>
 		<div className='Guitar-topRow'>
-			<div className='Guitar-name'>Guitar #{props.guitarIndex + 1}</div>
+			<input type='text'
+				className='Guitar-name'
+				value={props.guitar.name ?? ''}
+				placeholder={'Guitar #' + (props.guitarIndex + 1)}
+				onChange={ev => changeName(props.guitar, ev.target.value)} />
 			<div className='Guitar-topBtns'>
 				{props.guitarIndex > 0 &&
 					<button type='button' onClick={() => moveLeft(props.guitar)} title='Move left'>⇐</button>

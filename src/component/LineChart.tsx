@@ -25,7 +25,7 @@ function useChartData(guitars: IGuitar[]) {
 		const maxNumStrs = Math.max(...guitars.map(gtr => countValidStrings(gtr)));
 		const labels = c.STRING_NAMES.slice(0, maxNumStrs).reverse();
 		const datasets = guitars.map((gtr, gtrIdx) => ({
-			label: 'Guitar #' + (gtrIdx + 1),
+			label: gtr.name || 'Guitar #' + (gtrIdx + 1),
 			data: gtr.strings.map(str => str.tension).slice(0, maxNumStrs).reverse(),
 			tension: .1,
 			pointRadius: 8,
