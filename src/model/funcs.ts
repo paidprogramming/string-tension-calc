@@ -25,6 +25,10 @@ export function genStrings(
 	});
 }
 
+export function reviveTension(key: string, value: unknown): unknown {
+	return key === 'tension' ? value ?? NaN : value;
+}
+
 export function countValidStrings(guitar: IGuitar): number {
 	let count = guitar.strings.length;
 	for (let i = guitar.strings.length - 1; i >= 0; --i) {

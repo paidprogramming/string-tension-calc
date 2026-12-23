@@ -2,7 +2,7 @@ import {create} from 'zustand';
 import {combine, createJSONStorage, persist} from 'zustand/middleware';
 import {immer} from 'zustand/middleware/immer';
 import * as c from '~/model/consts';
-import {calcTension, countValidStrings, genStrings, nextId} from './funcs';
+import {calcTension, countValidStrings, genStrings, nextId, reviveTension} from './funcs';
 import {IGuitar, IScale, IString, TGauge, TNote, TPackName, TTheme, TTuningName, TUnit} from './types';
 
 const useStore = create(persist(immer(
@@ -38,6 +38,27 @@ const useStore = create(persist(immer(
 					packName: c.DEFAULT_PACK_NAME,
 					tuningName: c.DEFAULT_TUNING_NAME,
 					strings: genStrings(c.DEFAULT_PACK_NAME, c.DEFAULT_TUNING_NAME, c.DEFAULT_SCALE, state.unit),
+				});
+			});
+		},
+		importGuitars(guitars: IGuitar[]): void {
+			set(state => {
+				guitars.forEach(guitar => {
+					const numValidStrs = countValidStrings(guitar);
+					const hasPack = c.PACKS.some(p => p.name === guitar.packName);
+					const hasTuning = c.TUNINGS.some(t => t.name === guitar.tuningName);
+					state.guitars.push({
+						...guitar,
+						_id: nextId(),
+						packName: hasPack ? guitar.packName : c.DEFAULT_PACK_NAME,
+						tuningName: hasTuning ? guitar.tuningName : c.DEFAULT_TUNING_NAME,
+						strings: guitar.strings.map((str, strIdx) => ({
+							...str,
+							_id: nextId(),
+							tension: calcTension(strIdx, numValidStrs,
+								str.gauge, str.note, guitar.scale, state.unit),
+						})),
+					});
 				});
 			});
 		},
@@ -116,10 +137,7 @@ const useStore = create(persist(immer(
 	})),
 ), {
 	name: 'string-tension-calc',
-	storage: createJSONStorage(() => localStorage, {
-		// JSON has no NaN, so the tension of an empty string is saved as null.
-		reviver: (key, value) => key === 'tension' ? value ?? NaN : value,
-	}),
+	storage: createJSONStorage(() => localStorage, {reviver: reviveTension}),
 }));
 
 export default useStore;

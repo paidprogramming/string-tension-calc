@@ -16,6 +16,7 @@
 		@media (max-width: 480px) {
 			flex-direction: column;
 			gap: 6px;
+			margin-bottom: 12px;
 		}
 		.App-addNew {
 			margin-left: 12px;
@@ -96,6 +97,13 @@
 		display: grid;
 		grid-template-columns: repeat(4, auto);
 	}
+}
+
+/************************************************************** ImportExport **/
+.ImportExport-row {
+	display: flex;
+	gap: 6px;
+	margin-left: 12px;
 }
 
 /***************************************************************** LineChart **/
