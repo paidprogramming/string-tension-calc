@@ -9,12 +9,12 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/rodrigocfd/string-tension-calc.git"
+		"url": "git+https://github.com/paidprogramming/string-tension-calc.git"
 	},
 	"bugs": {
-		"url": "https://github.com/rodrigocfd/string-tension-calc/issues"
+		"url": "https://github.com/paidprogramming/string-tension-calc/issues"
 	},
-	"homepage": "https://rodrigocfd.github.io/string-tension-calc",
+	"homepage": "https://paidprogramming.github.io/string-tension-calc",
 	"license": "MIT",
 	"scripts": {
 		"dev": "vite",

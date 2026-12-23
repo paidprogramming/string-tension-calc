@@ -18,7 +18,7 @@ export default function App() {
 				</button>
 			</div>
 			<Theme />
-			<a href='https://github.com/rodrigocfd/string-tension-calc' className='App-repo'>
+			<a href='https://github.com/paidprogramming/string-tension-calc' className='App-repo'>
 				<img src={ghlogo} />
 			</a>
 		</header>
